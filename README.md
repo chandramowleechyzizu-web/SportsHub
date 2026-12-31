@@ -114,6 +114,19 @@ On a fresh database with **no** admin account, `Program.Main` opens
 | Shop Owner | `ShopOwnerDashboardForm` | Multi-shop switcher + create shop, product CRUD (soft delete), order status updates with parent-order sync, low-stock alerts, earnings/commission totals + GDI+ monthly chart, discount offers, customer reviews |
 | Customer | `CustomerHomeForm` | Browse/search/filter/sort, active discounts, autocomplete, category thumbnails + details popup, cart + quantity controls, transactional checkout + printable invoice, My Orders, purchased-only reviews, recommendations |
 
+## Verified feature checklist (against the running code)
+
+| Delivered feature | Evidence in code |
+|---|---|
+| Sign In / Sign Up | `LoginForm`, `SignUpForm` (customer + owner + pending shop in one transaction), `AdminSetupForm`, `PasswordHelper` (PBKDF2) |
+| Multiple user types | `User` -> `AdminUser` / `ShopOwnerUser` / `CustomerUser`, polymorphic `CreateDashboard()`, `IsActive` and shop-approval checks |
+| Buy specific products | Storefront -> Cart -> transactional Checkout -> `Orders` / `ShopOrders` / `OrderItems` |
+| Delivery / order status tracking | `DeliveryMethod` (HomeDelivery / Pickup), `ShopOrders.DeliveryStatus` updates with parent `Orders.OrderStatus` sync, visible in **My Orders** |
+| Search / multi-criteria filtering | `txtSearch` (+ autocomplete), `cmbCategory`, `cmbMinPrice`, `cmbMaxPrice`, `cmbSort`, `chkDiscountOnly` |
+| Reviews & moderation | `btnSubmitReview_Click` (purchased products only), Admin `btnDeleteReview_Click`, `btnSuspend_Click` / `btnReject_Click` |
+
+Not implemented (demo scope): payment gateway / dummy Visa-bKash redirect, Admin user-management or payment-dispute screen, Admin stock screen, Admin monthly/weekly sales or product-discount screen. Stock alerts, the monthly earnings chart and discount offers are Shop-Owner features.
+
 ## Database design
 
 10 tables: `Users`, `Shops`, `Categories`, `Products`, `CartItems`, `Orders`,
